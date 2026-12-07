@@ -1,0 +1,10 @@
+{
+  "name": "the-rigged-menu",
+  "version": "3.0.0",
+  "private": true,
+  "description": "A local, deterministic interactive philosophy project.",
+  "scripts": {
+    "test": "node --test tests/model.test.cjs tests/campaign.test.cjs tests/spatial.test.cjs",
+    "start": "python tools/serve.py"
+  }
+}

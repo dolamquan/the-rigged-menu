@@ -1,0 +1,22 @@
+/* First-person view reuses the campaign's pine, brass, and paper interface. */
+.first-person-world .canvas-wrap canvas#restaurant{image-rendering:auto;cursor:crosshair}
+.first-person-world .conversation canvas{image-rendering:auto}
+#first-person-hud{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+.first-person-world #first-person-hud.active{display:block}
+#reticle{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.8}
+#reticle:before,#reticle:after{content:"";position:absolute;background:#fff7df;box-shadow:0 1px 2px #1b2c24}
+#reticle:before{width:12px;height:2px;left:3px;top:8px}#reticle:after{width:2px;height:12px;left:8px;top:3px}
+#reticle.focused:before,#reticle.focused:after{background:#f1c777}
+#aim-hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#17382f;color:#fff2d7;padding:9px 15px;max-width:85%;font-size:.875rem;text-align:center;line-height:1.5;border-radius:3px}
+#aim-hint:empty{display:none}.camera-fallback{background:#f5dfb4;color:#57351e;padding:16px 20px;font-size:.9rem;max-width:none}
+.first-person-world .world-speech{pointer-events:none}
+@media(pointer:coarse),(max-width:600px){.first-person-world .world-speech{bottom:112px}}
+@media(max-width:600px){.game-world.first-person-world .canvas-wrap canvas#restaurant{height:clamp(310px,48svh,480px);min-height:0;aspect-ratio:auto}}
+#touch-controls{display:none;position:absolute;left:14px;bottom:16px;pointer-events:auto;grid-template-columns:40px 40px 40px;grid-template-rows:40px 40px;gap:4px;touch-action:none}
+#touch-controls button{background:#17382f;color:#fff2d7;border:1px solid #b49d66;border-radius:5px;width:40px;height:40px;padding:8px;touch-action:none}
+#touch-controls button:active{background:#46664c}#touch-controls button[data-move=w]{grid-column:2;grid-row:1}#touch-controls button[data-move=a]{grid-column:1;grid-row:2}#touch-controls button[data-move=s]{grid-column:2;grid-row:2}#touch-controls button[data-move=d]{grid-column:3;grid-row:2}
+#touch-controls svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.first-person-world .world-controls>span{max-width:48ch}.first-person-world .world-controls>div{flex-shrink:0}
+@media(max-width:1000px){.first-person-world .world-controls{display:block}.first-person-world .world-controls>div{margin-top:10px}}
+@media(pointer:coarse){.first-person-world #touch-controls{display:grid}.first-person-world #mouse-look-button{display:none}.first-person-world #aim-hint{bottom:18px;left:auto;right:12px;transform:none;max-width:48%;font-size:.8rem}}
+@media(max-width:600px){.first-person-world #touch-controls{display:grid}.first-person-world #mouse-look-button{display:none}.first-person-world #aim-hint{left:auto;right:10px;transform:none;max-width:48%;font-size:.8rem;bottom:14px}.first-person-world .world-controls>div .button{min-width:0}.first-person-world .world-controls>span{font-size:.8rem}}

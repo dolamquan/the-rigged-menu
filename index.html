@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203d34">
+  <meta name="description" content="A short interactive philosophy game about the choices we make and the rules that price them. By Quan Do, PHIL120 / GNSX184.">
+  <title>The Rigged Menu · Same Shift, Different Rules</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="campaign.css">
+  <link rel="stylesheet" href="first-person.css">
+  <script src="vendor/three.min.js" defer></script>
+  <script src="vendor/Reflector.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="campaign.js" defer></script>
+  <script src="story.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="spatial.js" defer></script>
+  <script src="cast.js" defer></script>
+  <script src="ambience.js" defer></script>
+  <script src="first-person.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="autoplay.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the game</a>
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="The Rigged Menu, start page"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 3v8c0 5 8 5 8 0V3M9 3v26M25 3c-6 5-7 11-3 13h3V3Zm0 13v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The Rigged Menu</span></a>
+    <nav aria-label="Game"><button type="button" class="text-button" id="notebook-button">Field notes <span id="note-count"></span></button><button type="button" class="text-button" id="sources-button">Readings</button><button type="button" class="text-button" id="pause-button">Pause / help</button><button type="button" class="text-button" id="fullscreen-button" aria-pressed="false">Expand</button></nav>
+  </header>
+  <main id="main" tabindex="-1" class="campaign-main">
+    <section class="game-world" id="game-world" aria-label="The restaurant">
+      <div class="world-status"><div><h1 id="world-role">The Rigged Menu</h1><span id="world-objective">Same shift, different rules.</span></div><div id="shift-status" class="shift-status"></div></div>
+      <p id="camera-fallback" class="camera-fallback" hidden>WebGL 3D could not initialize in this browser. The classic view is available; enable browser hardware acceleration or use a WebGL-capable browser for first-person play.</p>
+      <div class="canvas-wrap" id="game-viewport"><canvas id="restaurant" width="960" height="576" tabindex="0" aria-label="First-person 3D restaurant, viewed through Rosa’s eyes. WASD to walk, mouse or drag to look, arrow keys to turn, E to interact. Task buttons provide assisted navigation.">The restaurant needs Canvas and WebGL for first-person 3D. Story events are also available as text.</canvas><div id="mission-tray" class="mission-tray"></div><div id="first-person-hud"><div id="reticle" aria-hidden="true"></div><div id="aim-hint"></div><div id="touch-controls" aria-label="Touch movement"><button type="button" data-move="w" aria-label="Walk forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button><button type="button" data-move="a" aria-label="Step left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" data-move="s" aria-label="Walk backward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button><button type="button" data-move="d" aria-label="Step right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div><div id="world-speech" class="world-speech" role="status" hidden></div><div id="game-ui"></div></div>
+      <div class="world-controls"><span><kbd>WASD</kbd> walk · mouse / drag to look · <kbd>E</kbd> interact <button id="sound-button" type="button" class="text-button" aria-pressed="false">Sound off</button></span><div><button id="autoplay-button" type="button" class="button small secondary" aria-pressed="false">Autoplay</button><button id="mouse-look-button" type="button" class="button small secondary" aria-pressed="false">Mouse look</button><button id="walk-button" type="button" class="button small secondary" hidden>Walk to next task</button><button id="interact-button" type="button" class="button small" hidden>Interact</button></div></div>
+    </section>
+    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+  </main>
+  <footer class="site-footer"><span>Quan Do · PHIL120 / GNSX184</span><span>Fictional workplace. Real philosophical questions.</span></footer>
+  <dialog id="notebook" aria-labelledby="notebook-title"><header class="notebook-header"><h2 id="notebook-title">Field notes</h2><button class="button small secondary" id="close-notebook" type="button">Return to game</button></header><nav class="notebook-tabs" aria-label="Notebook"><button type="button" data-reading="notes">Your observations</button><button type="button" data-reading="concepts">The concepts</button><button type="button" data-reading="sources">Source notes</button><button type="button" data-reading="help">Controls & help</button></nav><div id="reading-content"></div></dialog>
+  <noscript><p class="noscript">This game needs JavaScript. Enable JavaScript, then reopen this file.</p></noscript>
+</body>
+</html>

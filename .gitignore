@@ -1,0 +1,14 @@
+# Course materials: copyrighted readings and instructor documents are not redistributed
+additional_readings/
+.research/
+rubric/
+context/
+
+# Generated output and local tool state
+.verification/
+.impeccable/
+.ruff_cache/
+__pycache__/
+*.pyc
+node_modules/
+the-rigged-menu-submission.zip
